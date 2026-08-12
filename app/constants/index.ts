@@ -1,19 +1,19 @@
 export const navLinks = [
   {
     title: "About",
-    path: "#about",
+    path: "/#about",
   },
   {
     title: "Work",
-    path: "#work",
+    path: "/#work",
   },
    {
     title: "Projects",
-    path: "#project",
+    path: "/#project",
   },
   {
     title: "Contact",
-    path: "#contact",
+    path: "/#contact",
   },
   {
     title: "Blogs",
@@ -191,7 +191,33 @@ const projects: {
   source_code_link?: string;
   deploy_link: string;
   platform: "Netlify" | "Vercel" | "Figma" | "Wordpress" | "Web";
+  /** when present, the card links to /projects/{slug} for a full case study */
+  slug?: string;
 }[] = [
+  {
+    name: "Yuvabe Studios",
+    description:
+      "The company website, built end to end — a fully responsive marketing site backed by a custom admin panel and blog management system, so the team can update every section without touching code.",
+    tags: [
+      {
+        name: "Nextjs",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "AdminPanel",
+        color: "orange-text-gradient",
+      },
+      {
+        name: "BlogCMS",
+        color: "green-text-gradient",
+      },
+    ],
+    image: "/projectimg/ybstudios.png",
+    source_code_link: "https://github.com/Roopavanan/yuvabe-landingpage.git",
+    platform: "Web",
+    deploy_link: "https://www.yuvabestudios.com/",
+    slug: "yuvabe-studios",
+  },
   {
     name: "Aneeras ",
     description:
@@ -216,17 +242,22 @@ const projects: {
       "Tripknot is a travel platform that helps users plan and book their trips with ease, offering a wide range of options and personalized recommendations.",
     tags: [
       {
-        name: "Nextjs",
+        name: "ReactNative",
         color: "blue-text-gradient",
       },
       {
-        name: "Resend",
+        name: "Nextjs",
+        color: "green-text-gradient",
+      },
+      {
+        name: "AdminPanel",
         color: "orange-text-gradient",
       },
     ],
     image: "/projectimg/tripknot.png",
     platform: "Web",
     deploy_link: "https://www.tripknot.in/",
+    slug: "tripknot",
   },
   {
     name: "PropCodeHub ",
@@ -245,6 +276,7 @@ const projects: {
     image: "/projectimg/propcodehub.png",
     platform: "Web",
     deploy_link: "https://www.propcodehub.com/",
+    slug: "propcodehub",
   },
   {
     name: "YuvaNext - Web Application ",
@@ -322,29 +354,6 @@ const projects: {
     source_code_link: "https://github.com/Roopavanan/Yuvabe-Educations.git",
     platform: "Vercel",
     deploy_link: "https://yuvabeeducation.com/",
-  },
-  {
-    name: "Yuvabe Studios",
-    description:
-      " Yuvabe - A purpose-driven digital agency based in Auroville, blending innovation and sustainability to craft impactful digital solutions.",
-    tags: [
-      {
-        name: "Nextjs",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Tailwindcss",
-        color: "orange-text-gradient",
-      },
-      {
-        name: "javascript",
-        color: "green-text-gradient",
-      },
-    ],
-    image: "/projectimg/ybstudios.png",
-    source_code_link: "https://github.com/Roopavanan/yuvabe-landingpage.git",
-    platform: "Web",
-    deploy_link: "https://yuvabestudios.com/",
   },
   {
     name: "CAT",
