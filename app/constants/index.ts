@@ -219,6 +219,29 @@ const projects: {
     slug: "yuvabe-studios",
   },
   {
+    name: "Sri Ayurvedic Vaidya Mitra",
+    description:
+      "An Ayurvedic clinic and online dispensary platform — a 369-product catalogue, consultation booking, manual UPI payments with admin verification, and a full back office — built as a single Next.js application on Supabase.",
+    tags: [
+      {
+        name: "Nextjs",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Supabase",
+        color: "green-text-gradient",
+      },
+      {
+        name: "Ecommerce",
+        color: "orange-text-gradient",
+      },
+    ],
+    image: "/projects/sriayurvedic/homepage.webp",
+    platform: "Web",
+    deploy_link: "https://www.sriayurvedicvaidyamitra.com/",
+    slug: "sri-ayurvedic-vaidya-mitra",
+  },
+  {
     name: "Aneeras ",
     description:
       "Aneeras is a product based startup company that provides a platform for users to access and purchase a wide range of products and services, offering a seamless online shopping experience.",
