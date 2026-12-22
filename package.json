@@ -1,49 +1,22 @@
 {
-  "name": "threejs",
-  "version": "0.1.0",
+  "name": "rvn-studio",
   "private": true,
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbo",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "test": "jest"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "models": "node scripts/compress-models.mjs",
+    "images": "node scripts/prepare-images.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
-    "@jdion/tilt-react": "^1.0.0",
-    "@react-three/drei": "^9.105.6",
-    "@react-three/fiber": "^8.16.6",
-    "cors": "^2.8.5",
-    "emailjs": "^4.0.3",
-    "express": "^5.1.0",
-    "express-rate-limit": "^8.2.1",
-    "framer-motion": "^11.18.2",
-    "maath": "^0.10.7",
-    "next": "14.2.3",
-    "nodemailer": "^7.0.5",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-tilt": "^1.0.2",
-    "react-vertical-timeline-component": "^3.6.0",
-    "three": "^0.164.1"
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.3.0",
-    "@types/node": "20.19.8",
-    "@types/nodemailer": "^7.0.10",
-    "@types/react": "18.3.23",
-    "@types/react-dom": "^18",
-    "@types/react-vertical-timeline-component": "^3.3.6",
-    "@types/three": "^0.164.0",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.3",
-    "jest": "^30.0.4",
-    "postcss": "^8",
-    "supertest": "^7.1.3",
-    "tailwindcss": "^3.4.1",
-    "typescript": "5.8.3"
+    "@gltf-transform/cli": "^4.5.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5"
   }
 }
