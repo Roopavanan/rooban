@@ -40,6 +40,7 @@ if (root.classList.contains('is-3d')) {
     // starts when the visitor taps "Enter the studio", with real progress.
     const phone = matchMedia('(max-width: 820px), (pointer: coarse) and (max-width: 1100px)').matches;
     if (phone) {
+      root.classList.add('is-phone'); // shows a still of the street until the 3D boots
       const btn = document.getElementById('enter');
       btn.disabled = false;
       btn.querySelector('.enter__label').textContent = 'Enter the studio';

@@ -1,24 +1,18 @@
 /**
  * Resize + convert project screenshots to public/projects/<slug>.webp (1280×800, top-anchored).
- * Usage: npm run images            (uses the map below)
- *        node scripts/prepare-images.mjs <input> <slug>
+ * Usage: node scripts/prepare-images.mjs <input-image> <slug>
+ *   e.g. node scripts/prepare-images.mjs ~/Desktop/aneeras.png aneeras
  */
 import sharp from 'sharp';
 import { mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const SITE = resolve('..', 'public'); // the rooban.info Next.js public folder
-const map = {
-  'sri-ayurvedic-vaidya-mitra': `${SITE}/projects/sriayurvedic/homepage.webp`,
-  'yuvabe-studios': `${SITE}/projects/yuvabe-studios/home.webp`,
-  aneeras: `${SITE}/projectimg/aneeras.png`,
-  tripknot: `${SITE}/projects/tripknot/website.webp`,
-  propcodehub: `${SITE}/projects/propcodehub/hero.webp`,
-  yuvanext: `${SITE}/projectimg/yuvanext.png`,
-};
-
 const [, , input, slug] = process.argv;
-const jobs = input && slug ? { [slug]: resolve(input) } : map;
+if (!input || !slug) {
+  console.log('Usage: node scripts/prepare-images.mjs <input-image> <slug>');
+  process.exit(1);
+}
+const jobs = { [slug]: resolve(input) };
 mkdirSync('public/projects', { recursive: true });
 
 for (const [s, file] of Object.entries(jobs)) {

@@ -10,7 +10,7 @@
 - Caveat: whiteboard handwriting (3D texture only)
 
 ## 3D
-The room shell and every prop are currently **procedural** (built in code in `src/three/room.js` and `src/three/props.js`). No third-party models are bundled yet.
+The street, the room shell and every prop are currently **procedural** (built in code in `src/three/street.js`, `src/three/room.js` and `src/three/props.js`). No third-party models are bundled yet.
 
 When you add CC0 models, record each one here:
 
@@ -19,5 +19,6 @@ When you add CC0 models, record each one here:
 | _(example)_ `chair.glb` | Chair Desk | Kenney, Furniture Kit | CC0 1.0 | https://kenney.nl/assets/furniture-kit |
 
 ## Images
+- `public/logo.svg`: Rooban's RVN monogram (own brand asset).
 - Project screenshots in `public/projects/` are Rooban's own client work.
-- The window view, whiteboard, process boards, neon sign and floor are generated on canvas at runtime.
+- The wall posters, second-monitor code screen, whiteboard, process boards, neon sign and floor are generated on canvas at runtime.

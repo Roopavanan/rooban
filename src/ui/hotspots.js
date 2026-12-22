@@ -1,17 +1,16 @@
 /**
- * Numbered HTML hotspots pinned to 3D anchors. Each frame the anchor is
- * projected to screen space; hidden when behind the camera or off screen.
+ * HTML hotspots pinned to 3D anchors: the numbered sections (room), plus the
+ * "Enter studio" (street) and "Exit" (room) door markers. Each frame the anchor
+ * is projected to screen space; hidden when behind the camera or off screen.
  */
 import * as THREE from 'three';
 
-export function createHotspots({ sections, onSelect, onHover }) {
+export function createHotspots({ items: defs, onSelect, onHover }) {
   const root = document.getElementById('hotspots');
-  const items = sections.map((s) => ({
-    id: s.id,
-    el: root.querySelector(`[data-hotspot="${s.id}"]`),
-    anchor: new THREE.Vector3().fromArray(s.anchor),
-    visible: false,
-  }));
+  const items = defs.map((d) => {
+    const el = root.querySelector(`[data-hotspot="${d.id}"]`);
+    return { id: d.id, el, group: el.dataset.group, anchor: new THREE.Vector3().fromArray(d.anchor), visible: null };
+  });
   const v = new THREE.Vector3();
   const camSpace = new THREE.Vector3();
 
@@ -24,11 +23,13 @@ export function createHotspots({ sections, onSelect, onHover }) {
     it.el.addEventListener('pointerleave', () => onHover(null));
   });
 
-  let shown = false;
+  let shown = null; // 'street' | 'room' | null
   return {
-    show(on) {
-      shown = on;
-      root.classList.toggle('is-on', on);
+    /** show the hotspots of one group ('street' or 'room'), or none (null/false) */
+    show(group) {
+      shown = group || null;
+      root.classList.toggle('is-on', !!shown);
+      items.forEach((it) => it.el.classList.toggle('is-off', it.group !== shown));
     },
     setHover(id) {
       items.forEach((it) => it.el.classList.toggle('is-hover', it.id === id));
@@ -36,6 +37,7 @@ export function createHotspots({ sections, onSelect, onHover }) {
     update(camera, w, h) {
       if (!shown) return;
       for (const it of items) {
+        if (it.group !== shown) continue;
         camSpace.copy(it.anchor).applyMatrix4(camera.matrixWorldInverse);
         v.copy(it.anchor).project(camera);
         const behind = camSpace.z > 0;

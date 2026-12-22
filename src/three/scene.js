@@ -30,7 +30,7 @@ export function createScene({ container, isMobile, fov }) {
   scene.environmentIntensity = 0.28;
 
   /* ---- lights ---- */
-  scene.add(new THREE.HemisphereLight('#3d4f8f', '#120f16', 0.9));
+  scene.add(new THREE.HemisphereLight('#4a5c9c', '#2c2540', 1.35));
 
   // warm desk lamp (shadows on the desk)
   const lamp = new THREE.SpotLight('#ffb466', 9, 0, 0.95, 0.75, 2);
@@ -38,10 +38,10 @@ export function createScene({ container, isMobile, fov }) {
   lamp.target.position.set(-1.35, 0.76, -4.15);
   scene.add(lamp, lamp.target);
 
-  // soft warm "ceiling" key (shadows on the floor)
-  const key = new THREE.SpotLight('#ffd2a1', 40, 0, 0.95, 0.9, 2);
-  key.position.set(0.5, 5.6, 0.5);
-  key.target.position.set(-0.6, 0, -1.4);
+  // soft warm ceiling key (shadows on the floor)
+  const key = new THREE.SpotLight('#ffd2a1', 16, 0, 1.25, 0.95, 2);
+  key.position.set(0, 3.1, 0.4);
+  key.target.position.set(0, 0, 0.2);
   scene.add(key, key.target);
 
   if (!isMobile) {
@@ -55,22 +55,23 @@ export function createScene({ container, isMobile, fov }) {
 
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
-    key.shadow.camera.near = 1;
-    key.shadow.camera.far = 9;
+    key.shadow.camera.near = 0.3;
+    key.shadow.camera.far = 6;
     key.shadow.bias = -0.0005;
     key.shadow.normalBias = 0.03;
     key.shadow.radius = 6;
 
-    // cool moonlight through the window + neon spill (desktop only)
-    const moon = new THREE.DirectionalLight('#8fb0ff', 0.55);
+    // cool moonlight fill, neon spill over the sofa, softbox key on the film set
+    const moon = new THREE.DirectionalLight('#8fb0ff', 0.3);
     moon.position.set(-3, 6, -10);
     scene.add(moon);
     const neon = new THREE.PointLight('#9b6bff', 4, 6, 2);
-    neon.position.set(-3.7, 1.9, 1.6);
+    neon.position.set(-0.6, 2.0, 4.1);
     scene.add(neon);
-    const ring = new THREE.PointLight('#fff0dc', 1.6, 3, 2);
-    ring.position.set(2.1, 1.42, -1.05);
-    scene.add(ring);
+    const soft = new THREE.SpotLight('#fff2e2', 7, 0, 0.8, 1, 2);
+    soft.position.set(2.9, 1.9, 1.6);
+    soft.target.position.set(4.6, 1.0, 1.6);
+    scene.add(soft, soft.target);
   }
 
   function resize() {

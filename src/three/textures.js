@@ -76,67 +76,48 @@ export function floorTexture() {
   return t;
 }
 
-/* ---------- night sea + city view for the window ---------- */
-export function windowViewTexture() {
-  const [c, x] = canvas(1024, 640);
-  const W = c.width;
-  const H = c.height;
-  const r = rng(3);
-  const horizon = H * 0.62;
-  const sky = x.createLinearGradient(0, 0, 0, horizon);
-  sky.addColorStop(0, '#04060f');
-  sky.addColorStop(0.55, '#0d1433');
-  sky.addColorStop(1, '#2b2a5c');
-  x.fillStyle = sky;
-  x.fillRect(0, 0, W, horizon);
-  for (let i = 0; i < 220; i++) {
-    x.fillStyle = `rgba(255,255,255,${0.2 + r() * 0.7})`;
-    const s = r() * 1.6 + 0.3;
-    x.fillRect(r() * W, r() * horizon * 0.85, s, s);
-  }
-  // moon
-  const mx = W * 0.78;
-  const my = H * 0.2;
-  const glow = x.createRadialGradient(mx, my, 4, mx, my, 120);
-  glow.addColorStop(0, 'rgba(220,230,255,.55)');
-  glow.addColorStop(1, 'rgba(220,230,255,0)');
-  x.fillStyle = glow;
-  x.fillRect(mx - 120, my - 120, 240, 240);
-  x.fillStyle = '#eef2ff';
-  x.beginPath();
-  x.arc(mx, my, 22, 0, Math.PI * 2);
-  x.fill();
-  // far city skyline on the shore
-  for (let bx = 0; bx < W; ) {
-    const bw = 10 + r() * 34;
-    const bh = 8 + r() * (r() > 0.85 ? 70 : 30);
-    x.fillStyle = '#0a0d1f';
-    x.fillRect(bx, horizon - bh, bw, bh);
-    for (let k = 0; k < bw * bh * 0.02; k++) {
-      x.fillStyle = r() > 0.3 ? 'rgba(255,196,120,.85)' : 'rgba(140,220,255,.8)';
-      x.fillRect(bx + r() * (bw - 2), horizon - bh + r() * (bh - 2), 2, 2);
+/* ---------- second monitor: code editor ---------- */
+export function codeScreenTexture() {
+  const [c, x] = canvas(1024, 600);
+  const r = rng(21);
+  x.fillStyle = '#0f1220';
+  x.fillRect(0, 0, 1024, 600);
+  x.fillStyle = '#151a2e';
+  x.fillRect(0, 0, 190, 600); // file tree
+  x.fillStyle = '#1b2140';
+  x.fillRect(0, 0, 1024, 34); // tabs
+  x.fillStyle = '#0f1220';
+  x.fillRect(196, 4, 150, 30);
+  x.font = `600 15px ${SANS}`;
+  x.fillStyle = '#c9d1ff';
+  x.fillText('studio.js', 214, 25);
+  const files = ['src', '  app.js', '  content.js', '  three', '    room.js', '    street.js', 'public', 'index.html'];
+  x.font = `500 15px ${SANS}`;
+  files.forEach((f, i) => {
+    x.fillStyle = i === 4 ? '#ffffff' : '#7f88b5';
+    x.fillText(f, 16, 66 + i * 26);
+  });
+  const cols = ['#c792ea', '#82aaff', '#c3e88d', '#ffcb6b', '#89ddff', '#f78c6c', '#a6accd'];
+  x.font = `500 15px ${SANS}`;
+  for (let i = 0; i < 24; i++) {
+    const y = 60 + i * 22;
+    x.fillStyle = '#3d4470';
+    x.fillText(String(i + 1).padStart(2, ' '), 204, y);
+    let px = 246 + (i % 5 ? Math.floor(r() * 3) * 28 : 0);
+    const n = 1 + Math.floor(r() * 5);
+    for (let k = 0; k < n && px < 980; k++) {
+      const w = 30 + r() * 110;
+      x.fillStyle = cols[Math.floor(r() * cols.length)];
+      x.globalAlpha = 0.85;
+      roundRect(x, px, y - 11, w, 12, 3);
+      x.fill();
+      px += w + 10;
     }
-    bx += bw + r() * 4;
+    x.globalAlpha = 1;
   }
-  // sea with reflections
-  const sea = x.createLinearGradient(0, horizon, 0, H);
-  sea.addColorStop(0, '#141a3d');
-  sea.addColorStop(1, '#04060e');
-  x.fillStyle = sea;
-  x.fillRect(0, horizon, W, H - horizon);
-  for (let i = 0; i < 260; i++) {
-    const y = horizon + 4 + Math.pow(r(), 1.6) * (H - horizon);
-    const near = (y - horizon) / (H - horizon);
-    x.fillStyle = r() > 0.4 ? `rgba(255,190,120,${0.35 - near * 0.25})` : `rgba(150,200,255,${0.3 - near * 0.2})`;
-    x.fillRect(r() * W, y, 6 + r() * 30 * (1 + near), 1.5);
-  }
-  // moon path
-  for (let i = 0; i < 70; i++) {
-    const y = horizon + 4 + r() * (H - horizon);
-    x.fillStyle = 'rgba(220,230,255,.35)';
-    x.fillRect(mx - 30 + (r() - 0.5) * 60 * (1 + (y - horizon) / 100), y, 12 + r() * 30, 1.5);
-  }
-  return toTexture(c);
+  x.fillStyle = '#7c5cff';
+  x.fillRect(0, 578, 1024, 22); // status bar
+  return toTexture(c, { aniso: 8 });
 }
 
 /* ---------- desk monitor: browser frame + screenshot or gradient ---------- */
@@ -339,12 +320,49 @@ export function processFrameTexture(step, i) {
 }
 export const processFrames = () => process.map(processFrameTexture);
 
-/* ---------- neon RVN sign ---------- */
-export function neonTexture() {
+/** logo recoloured to a flat colour or gradient (used for neon + street sign) */
+export function tintedLogo(img, color, w = 668) {
+  const h = Math.round(w * (455 / 668));
+  const [c, x] = canvas(w, h);
+  x.drawImage(img, 0, 0, w, h);
+  x.globalCompositeOperation = 'source-in';
+  if (Array.isArray(color)) {
+    const g = x.createLinearGradient(0, 0, w, 0);
+    color.forEach((col, i) => g.addColorStop(i / (color.length - 1), col));
+    x.fillStyle = g;
+  } else x.fillStyle = color;
+  x.fillRect(0, 0, w, h);
+  return c;
+}
+
+/* ---------- neon sign: the RVN logo in violet→cyan neon ---------- */
+export function neonTexture(logo) {
   const [c, x] = canvas(1024, 384);
   const W = c.width;
   const H = c.height;
-  x.clearRect(0, 0, W, H);
+  if (logo) {
+    const lh = 300;
+    const lw = lh * (668 / 455);
+    const lx = (W - lw) / 2;
+    const ly = (H - lh) / 2;
+    const glowLogo = tintedLogo(logo, ['#a36bff', '#2ee6ff'], 880);
+    for (const [blur, alpha] of [
+      [60, 0.6],
+      [26, 0.85],
+      [8, 1],
+    ]) {
+      x.shadowColor = '#9b6bff';
+      x.shadowBlur = blur;
+      x.globalAlpha = alpha;
+      x.drawImage(glowLogo, lx, ly, lw, lh);
+    }
+    // bright core so it reads as a lit tube
+    x.shadowBlur = 0;
+    x.globalAlpha = 0.35;
+    x.drawImage(tintedLogo(logo, '#ffffff', 880), lx, ly, lw, lh);
+    x.globalAlpha = 1;
+    return toTexture(c);
+  }
   x.textAlign = 'center';
   x.textBaseline = 'middle';
   x.font = `800 230px ${SANS}`;

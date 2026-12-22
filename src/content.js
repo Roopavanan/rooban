@@ -66,6 +66,16 @@ export const hero = {
 /* ------------------------------------------------------------------ */
 export const projects = [
   {
+    slug: 'tripknot',
+    name: 'Tripknot',
+    category: 'Travel planning & booking',
+    summary: 'Travel planning and booking across a mobile app and website, managed from one admin panel.',
+    highlights: ['Mobile app + website', 'Package booking', 'Admin panel'],
+    stack: ['React Native', 'Next.js'],
+    url: 'https://www.tripknot.in/',
+    gradient: ['#0f5c7a', '#7fe0d0'],
+  },
+  {
     slug: 'sri-ayurvedic-vaidya-mitra',
     name: 'Sri Ayurvedic Vaidya Mitra',
     category: 'Clinic + online dispensary',
@@ -95,16 +105,6 @@ export const projects = [
     stack: ['Next.js', 'Resend'],
     url: 'https://www.aneeras.com/',
     gradient: ['#7a3e1d', '#f2c48d'],
-  },
-  {
-    slug: 'tripknot',
-    name: 'Tripknot',
-    category: 'Travel planning & booking',
-    summary: 'Travel planning and booking across a mobile app and website, managed from one admin panel.',
-    highlights: ['Mobile app + website', 'Package booking', 'Admin panel'],
-    stack: ['React Native', 'Next.js'],
-    url: 'https://www.tripknot.in/',
-    gradient: ['#0f5c7a', '#7fe0d0'],
   },
   {
     slug: 'propcodehub',
@@ -199,9 +199,14 @@ export const process = [
 
 /* ------------------------------------------------------------------ */
 /*  Sections: order = navigation order.                                */
+/*  The studio is a closed room: x −5…5, z −5…5, ceiling 3.2 m.        */
+/*  Back wall z=−5: window, desk (01), shelf + frames (04)             */
+/*  Left wall x=−5: whiteboard (03), exit door                         */
+/*  Right wall x=+5: filming set (02) · Front wall z=+5: sofa (05)     */
 /*  anchor  = where the numbered hotspot sits (world coords, metres).  */
-/*  camera  = pose the camera flies to: position + target (look-at).   */
-/*  Tip: press  ?debug  in the URL, then "C" logs the current pose.    */
+/*  camera  = pose the camera flies to: position, target (look-at),    */
+/*            fov (degrees, optional).                                 */
+/*  Tip: open ?debug, press C to log the current pose.                 */
 /* ------------------------------------------------------------------ */
 export const sections = [
   {
@@ -210,10 +215,10 @@ export const sections = [
     label: 'Websites',
     title: 'Websites that sell',
     intro: 'Real projects for real businesses. Use the arrows to flip through them on the monitor.',
-    anchor: [-1.6, 1.9, -4.55],
+    anchor: [-1.6, 1.8, -4.55],
     camera: {
-      desktop: { position: [-1.05, 1.6, -0.95], target: [-1.6, 1.15, -4.55] },
-      mobile: { position: [-1.35, 1.6, 0.1], target: [-1.6, 1.2, -4.55] },
+      desktop: { position: [-1.05, 1.6, -0.95], target: [-1.6, 1.15, -4.55], fov: 34 },
+      mobile: { position: [-1.3, 1.6, -1.6], target: [-1.6, 1.2, -4.55], fov: 50 },
     },
   },
   {
@@ -222,10 +227,10 @@ export const sections = [
     label: 'Reels & Video',
     title: 'Reels & video',
     intro: 'Short videos made for one job: getting people to stop scrolling and come to you.',
-    anchor: [1.9, 2.1, -1.4],
+    anchor: [4.3, 2.2, 1.6],
     camera: {
-      desktop: { position: [3.3, 1.65, 1.05], target: [1.9, 1.25, -1.4] },
-      mobile: { position: [3.4, 1.7, 1.6], target: [1.9, 1.3, -1.4] },
+      desktop: { position: [1.0, 1.75, -0.3], target: [3.8, 1.2, 1.65], fov: 42 },
+      mobile: { position: [0.3, 1.6, -1.0], target: [3.0, 1.0, 1.6], fov: 64 },
     },
   },
   {
@@ -236,8 +241,8 @@ export const sections = [
     intro: 'Three simple packages. Every project starts with a free audit, so you know exactly what you need.',
     anchor: [-4.85, 2.55, -1.6],
     camera: {
-      desktop: { position: [-0.65, 1.75, -0.65], target: [-4.95, 1.55, -1.6] },
-      mobile: { position: [0.6, 1.8, -1.2], target: [-4.95, 1.6, -1.6] },
+      desktop: { position: [-0.65, 1.75, -0.65], target: [-4.95, 1.55, -1.6], fov: 34 },
+      mobile: { position: [-1.4, 1.7, -1.45], target: [-4.95, 1.55, -1.6], fov: 54 },
     },
   },
   {
@@ -248,8 +253,8 @@ export const sections = [
     intro: 'Four clear steps from first chat to steady enquiries.',
     anchor: [2.75, 2.75, -4.85],
     camera: {
-      desktop: { position: [2.75, 1.9, -0.45], target: [2.75, 1.75, -4.95] },
-      mobile: { position: [2.75, 1.9, 1.8], target: [2.75, 1.75, -4.95] },
+      desktop: { position: [2.75, 1.9, -0.45], target: [2.75, 1.75, -4.95], fov: 34 },
+      mobile: { position: [2.75, 1.85, -1.2], target: [2.75, 1.75, -4.95], fov: 54 },
     },
   },
   {
@@ -258,33 +263,68 @@ export const sections = [
     label: 'Contact',
     title: 'Get a free audit',
     intro: "Send me your shop, clinic or project name on WhatsApp. I'll reply with honest, practical ideas to get you more customers, free.",
-    anchor: [-4.85, 2.75, 1.5],
+    anchor: [-0.6, 2.85, 4.6],
     camera: {
-      desktop: { position: [0.3, 1.8, 3.5], target: [-4.95, 1.55, 2.2] },
-      mobile: { position: [0.6, 1.8, 2.9], target: [-4.95, 1.6, 2.1] },
+      desktop: { position: [-0.5, 1.65, 0.1], target: [-0.6, 1.45, 4.6], fov: 46 },
+      mobile: { position: [-0.55, 1.6, -0.6], target: [-0.6, 1.3, 4.6], fov: 66 },
     },
   },
 ];
 
-/* Overview (isometric-style) camera + orbit limits */
+/* Door markers: "Enter studio" on the street, "Exit" inside (world coords of each scene) */
+/* Wall posters. Images live in public/posters/ (made from public/wallposter/ by
+   `node scripts/prepare-posters.mjs`). at = centre [x, y, z] in metres,
+   wall = which wall it hangs on, size = [width, height] in metres (keep the
+   image's aspect ratio). Room walls: back z = -5, front z = +5, left x = -5, right x = +5. */
+export const decor = {
+  posters: [
+    // above the desk (back wall): Iron Man in the centre
+    { src: '/posters/cap.webp', wall: 'back', at: [-2.75, 2.3], size: [0.48, 0.74] },
+    { src: '/posters/ironman.webp', wall: 'back', at: [-1.6, 2.36], size: [1.3, 0.73] },
+    { src: '/posters/thor.webp', wall: 'back', at: [-0.45, 2.3], size: [0.42, 0.75] },
+    // right wall, between the back corner and the filming set
+    { src: '/posters/leo.webp', wall: 'right', at: [-2.4, 1.75], size: [0.85, 1.2] },
+    // left wall, back corner
+    { src: '/posters/doom.webp', wall: 'left', at: [-3.95, 1.8], size: [0.6, 0.9] },
+    // front wall, either side of the sofa
+    { src: '/posters/shangchi.webp', wall: 'front', at: [-3.6, 1.85], size: [1.1, 0.62] },
+    { src: '/posters/spidy.webp', wall: 'front', at: [2.6, 1.85], size: [1.3, 0.73] },
+  ],
+};
+
+export const doors = {
+  exit: { anchor: [-4.8, 2.5, 3.0], label: 'Exit to street' },
+};
+
+/* Overview = standing in the middle of the studio, free 360° look-around */
 export const overview = {
   camera: {
-    desktop: { position: [11.6, 9.8, 11.6], target: [-0.5, 0.25, -0.5] },
-    mobile: { position: [22.5, 19.5, 22.5], target: [-0.5, 0.4, -0.5] },
+    desktop: { position: [0.2, 1.65, 0.8], target: [-0.4, 1.45, -4], fov: 62 },
+    mobile: { position: [0.2, 1.65, 0.8], target: [-0.4, 1.15, -4], fov: 74 },
   },
-  intro: {
-    desktop: { position: [15.5, 11, 17.5], target: [-0.5, 0.6, -0.5] },
-    mobile: { position: [25, 19, 27], target: [-0.5, 0.4, -0.5] },
+  /* Street intro (separate scene). Studio front is z = 0; the door is at x ≈ 1.1. */
+  street: {
+    intro: {
+      desktop: { position: [5.5, 3.0, 29], target: [1.6, 4.3, 0], fov: 32 },
+      mobile: { position: [1.2, 3.4, 38], target: [0.3, -1.6, 0], fov: 38 },
+    },
+    door: {
+      desktop: { position: [1.1, 1.55, 1.6], target: [1.1, 1.45, -3], fov: 50 },
+      mobile: { position: [1.1, 1.55, 1.6], target: [1.1, 1.45, -3], fov: 60 },
+    },
   },
-  fov: { desktop: 32, mobile: 38 },
-  limits: {
-    minAzimuth: 0.1 * Math.PI, // keep the open corner facing the viewer
-    maxAzimuth: 0.4 * Math.PI,
-    minPolar: 0.62,
-    maxPolar: 1.2,
-    minDistance: { desktop: 8, mobile: 12 },
-    maxDistance: { desktop: 24, mobile: 40 },
+  /* Just through the door (left wall), before walking to the middle */
+  entry: {
+    desktop: { position: [-4.3, 1.65, 3.0], target: [0.5, 1.5, 1.4], fov: 62 },
+    mobile: { position: [-4.3, 1.65, 3.0], target: [0.5, 1.5, 1.4], fov: 74 },
   },
+  /* Walking out: facing the door from inside */
+  exit: {
+    desktop: { position: [-3.9, 1.6, 3.0], target: [-6, 1.45, 3.0], fov: 55 },
+    mobile: { position: [-3.9, 1.6, 3.0], target: [-6, 1.45, 3.0], fov: 65 },
+  },
+  /* Look-around limits in the overview: how far up/down you can tilt (radians from level) */
+  look: { up: 0.75, down: 0.85, minFov: 35, maxFov: 80 },
   flightSeconds: 1.4,
 };
 
@@ -297,9 +337,10 @@ export const overview = {
 /* ------------------------------------------------------------------ */
 export const models = [
   { slot: 'chair', file: null, position: [-1.45, 0, -3.15], rotationY: 200, height: 1.05 },
-  { slot: 'plant', file: null, position: [4.3, 0, -4.35], rotationY: 0, height: 1.25 },
-  { slot: 'sofa', file: null, position: [3.4, 0, 2.6], rotationY: -90, height: 0.8 },
-  { slot: 'floorLamp', file: null, position: [4.45, 0, 1.0], rotationY: 0, height: 1.7 },
-  { slot: 'sideTable', file: null, position: [3.35, 0, 0.95], rotationY: 0, height: 0.5 },
-  { slot: 'rug', file: null, position: [0.6, 0, 0.2], rotationY: 0, width: 3.6 },
+  { slot: 'plant', file: null, position: [4.35, 0, -4.35], rotationY: 0, height: 1.25 },
+  { slot: 'sofa', file: null, position: [-0.6, 0, 4.4], rotationY: 180, height: 0.8 },
+  { slot: 'floorLamp', file: null, position: [-2.35, 0, 4.5], rotationY: 0, height: 1.7 },
+  { slot: 'sideTable', file: null, position: [1.05, 0, 4.45], rotationY: 0, height: 0.5 },
+  { slot: 'rug', file: null, position: [-0.3, 0, 1.9], rotationY: 0, width: 3.6 },
+  { slot: 'plant', file: null, position: [-4.4, 0, 4.4], rotationY: 40, height: 1.1 },
 ];

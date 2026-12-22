@@ -3,7 +3,7 @@
  * Runs in Node (Vite plugin, at dev + build time) so every word is real,
  * crawlable HTML, and the same markup is the no-WebGL fallback page.
  */
-import { site, owner, contact, hero, projects, reels, services, process, sections } from './content.js';
+import { site, owner, contact, hero, projects, reels, services, process, sections, doors } from './content.js';
 
 export const esc = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -176,12 +176,18 @@ export function renderNav() {
 }
 
 export function renderHotspots() {
-  return sections
+  const nums = sections
     .map(
       (s) =>
-        `<button type="button" class="hotspot" data-hotspot="${s.id}" aria-label="Open ${s.num} ${esc(s.label)}" tabindex="-1"><span class="hotspot__num">${s.num}</span><span class="hotspot__label">${esc(s.label)}</span></button>`,
+        `<button type="button" class="hotspot" data-hotspot="${s.id}" data-group="room" aria-label="Open ${s.num} ${esc(s.label)}" tabindex="-1"><span class="hotspot__num">${s.num}</span><span class="hotspot__label">${esc(s.label)}</span></button>`,
     )
     .join('');
+  const door = (id, group, label, glyph) =>
+    `<button type="button" class="hotspot hotspot--door" data-hotspot="${id}" data-group="${group}" aria-label="${esc(label)}" tabindex="-1"><span class="hotspot__num">${glyph}</span><span class="hotspot__label">${esc(label)}</span></button>`;
+  return (
+    nums +
+    door('exit', 'room', doors.exit.label, '&#8592;')
+  );
 }
 
 export function renderJsonLd() {
@@ -252,7 +258,7 @@ export const renderTokens = {
   '<!--WA_FAB-->': () =>
     `<a class="fab-wa" href="${esc(waLink())}" target="_blank" rel="noopener" data-wa="floating" aria-label="Chat with Rooban on WhatsApp">${icons.whatsapp}<span class="fab-wa__label">Free audit</span></a>`,
   '<!--LOGO-->': () =>
-    `<a class="logo" href="/"><span class="logo__mark">${esc(owner.monogram)}</span><span class="logo__tag">${esc(owner.tagline)}</span></a>`,
+    `<a class="logo" href="/"><img class="logo__mark" src="/logo.svg" alt="${esc(site.name)}" width="668" height="455" decoding="async"><span class="logo__tag">${esc(owner.tagline)}</span></a>`,
   '<!--ICON_PREV-->': () => icons.prev,
   '<!--ICON_NEXT-->': () => icons.next,
   '<!--ICON_CLOSE-->': () => icons.close,

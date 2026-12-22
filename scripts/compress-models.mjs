@@ -4,7 +4,7 @@
  * textures to ≤1024px, WebP textures and Meshopt geometry compression.
  * Then prints the total 3D payload (budget: 4 MB).
  *
- * Usage: put downloaded models in rvn-studio/models-src/ and run `npm run models`
+ * Usage: put downloaded models in models-src/ and run `npm run models`
  */
 import { execFileSync } from 'node:child_process';
 import { readdirSync, statSync, mkdirSync, existsSync } from 'node:fs';
