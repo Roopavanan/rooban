@@ -61,7 +61,7 @@ export const hero = {
 
 /* ------------------------------------------------------------------ */
 /*  01 · Websites (shown on the desk monitor)                          */
-/*  Screenshots: public/projects/<slug>.webp (1280×800 works best).    */
+/*  Screenshots: public/work/<slug>.webp (1280×800 works best).    */
 /*  Until a file exists, the gradient colours are used as placeholder. */
 /* ------------------------------------------------------------------ */
 export const projects = [
@@ -129,18 +129,22 @@ export const projects = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  02 · Reels & Video (phone on tripod)                               */
-/*  kind: 'mp4' → src '/videos/xyz.mp4' (+ optional poster image)     */
-/*        'instagram' → src 'https://www.instagram.com/reel/…'        */
-/*        'youtube'   → src = YouTube video id, e.g. 'dQw4w9WgXcQ'    */
-/*  Empty src = placeholder card.                                      */
+/*  02 · Reels & Video (phone on tripod): 3 cards                     */
+/*  kind: 'mp4'       → your own file: put it in public/videos/ and set   */
+/*                      src '/videos/xyz.mp4'. Plays inside the site.     */
+/*                      Optional poster '/videos/xyz.webp' (cover image), */
+/*                      otherwise the first frame is shown.               */
+/*        'instagram' → src 'https://www.instagram.com/reel/…'           */
+/*                      (plays in a pop-up player on the site; optional  */
+/*                      poster = cover image for the card, made with     */
+/*                      scripts/prepare-reel-covers.mjs → /reels/*.webp)  */
+/*        'youtube'   → src = YouTube video id, e.g. 'dQw4w9WgXcQ'       */
+/*  Empty src = "Coming soon" card.                                       */
 /* ------------------------------------------------------------------ */
 export const reels = [
-  { id: 'textile-christmas', title: 'Christmas sale reel', client: 'Textile shop', kind: 'mp4', src: '', poster: '', gradient: ['#8a1c2b', '#f5c26b'] },
-  { id: 'car-delivery', title: 'Car delivery moment', client: 'Car showroom', kind: 'mp4', src: '', poster: '', gradient: ['#1b2a4a', '#9ad1ff'] },
-  { id: 'brand-reel-1', title: 'Brand story reel', client: 'Local brand', kind: 'instagram', src: '', poster: '', gradient: ['#4a1f6b', '#ff7ac8'] },
-  { id: 'brand-reel-2', title: 'Product launch reel', client: 'Startup', kind: 'instagram', src: '', poster: '', gradient: ['#0f4f4a', '#6bffd8'] },
-  { id: 'youtube-long', title: 'YouTube long-form', client: 'Brand channel', kind: 'youtube', src: '', poster: '', wide: true, gradient: ['#2a0f0f', '#ff5a5a'] },
+  { id: 'everest-christmas', title: 'Christmas sale reel', client: 'Everest Garments · Textile shop', kind: 'instagram', src: 'https://www.instagram.com/reel/DhDPHx2BqWu/', poster: '/reels/everest-christmas.webp', gradient: ['#8a1c2b', '#f5c26b'] },
+  { id: 'thoondil-new-year', title: 'New Year party promo', client: 'Thoondil Kitchen · Restaurant', kind: 'instagram', src: 'https://www.instagram.com/reel/DS5SdNrE0pl/', poster: '/reels/thoondil-new-year.webp', gradient: ['#1b2a4a', '#9ad1ff'] },
+  { id: 'wellthyfy-wellness', title: 'Wellness reel (Tamil)', client: 'Wellthyfy · Wellness', kind: 'instagram', src: 'https://www.instagram.com/reel/Dg9OSS_hdyh/', poster: '/reels/wellthyfy-wellness.webp', gradient: ['#4a1f6b', '#ff7ac8'] },
 ];
 
 /* ------------------------------------------------------------------ */

@@ -397,8 +397,8 @@ export async function start({ autoEnter = false } = {}) {
       g.idle = g.amt < 0.001;
       const pulse = 0.75 + Math.sin(t * 3) * 0.25;
       for (const { m, base, baseI } of g.mats) {
-        m.emissive.copy(base).lerp(glowColor, g.amt * 0.35 * pulse);
-        m.emissiveIntensity = Math.max(baseI, g.amt * 0.6);
+        m.emissive.copy(base).lerp(glowColor, g.amt * 0.22 * pulse);
+        m.emissiveIntensity = Math.max(baseI, g.amt * 0.35);
       }
       const s = 1 + (reduced ? 0 : g.amt * 0.012 * (1 + Math.sin(t * 3)));
       for (const { obj, baseScale } of g.objs) obj.scale.copy(baseScale).multiplyScalar(s);

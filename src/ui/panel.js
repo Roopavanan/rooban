@@ -49,6 +49,34 @@ export function createPanel({ onProjectChange }) {
     }),
   );
 
+  /* ---- Instagram reels: play in a pop-up with Instagram's own embed ---- */
+  let igDialog = null;
+  function openReel(id, href) {
+    if (!igDialog) {
+      igDialog = document.createElement('dialog');
+      igDialog.className = 'ig-modal';
+      igDialog.innerHTML = `<button class="ig-modal__close" type="button" aria-label="Close reel">&times;</button>
+        <iframe title="Instagram reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen></iframe>
+        <a class="ig-modal__open" target="_blank" rel="noopener">Open on Instagram &#8599;</a>`;
+      document.body.appendChild(igDialog);
+      const close = () => igDialog.close();
+      igDialog.querySelector('.ig-modal__close').addEventListener('click', close);
+      igDialog.addEventListener('click', (e) => e.target === igDialog && close()); // backdrop
+      igDialog.addEventListener('close', () => igDialog.querySelector('iframe').removeAttribute('src')); // stop playback
+      igDialog.addEventListener('keydown', (e) => e.key === 'Escape' && e.stopPropagation());
+    }
+    igDialog.querySelector('iframe').src = `https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/`;
+    igDialog.querySelector('.ig-modal__open').href = href;
+    igDialog.showModal();
+  }
+  panel.querySelectorAll('[data-ig]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (!a.dataset.ig || typeof HTMLDialogElement !== 'function') return; // plain link fallback
+      e.preventDefault();
+      openReel(a.dataset.ig, a.href);
+    }),
+  );
+
   function pauseVideos() {
     panel.querySelectorAll('video').forEach((v) => v.pause());
   }

@@ -420,6 +420,54 @@ h2:focus-visible {
   text-align: center;
 }
 
+/* Instagram reel pop-up */
+.ig-modal {
+  width: min(400px, 92vw);
+  height: min(780px, 88vh);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #0d1120;
+  color: #fff;
+  overflow: hidden;
+}
+.ig-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ig-modal::backdrop {
+  background: rgba(5, 7, 15, 0.72);
+  backdrop-filter: blur(6px);
+}
+.ig-modal iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+.ig-modal__close {
+  align-self: flex-end;
+  flex: none;
+  margin: 6px 6px 6px 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ig-modal__open {
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: #fff;
+  text-decoration: none;
+}
+
 /* reels */
 .reels {
   list-style: none;
@@ -472,6 +520,33 @@ h2:focus-visible {
 .reel__ph {
   cursor: default;
 }
+/* cover image (first frame) under the play button */
+.reel__link img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.reel__link:has(img)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.55));
+}
+.reel__link svg,
+.reel__link em {
+  position: relative;
+  z-index: 1;
+}
+.reel__link:has(img) em {
+  display: none; /* the cover speaks for itself; the link keeps its aria-label */
+}
+.reel__link:hover img,
+.reel__link:focus-visible img {
+  transform: scale(1.04);
+}
 .reel__ph svg,
 .reel__play svg,
 .reel__yt svg,
@@ -484,7 +559,8 @@ h2:focus-visible {
   backdrop-filter: blur(6px);
   box-sizing: content-box;
 }
-.reel__ph em {
+.reel__ph em,
+.reel__link em {
   font-style: normal;
   font-size: 12px;
   font-weight: 700;

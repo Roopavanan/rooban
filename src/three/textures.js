@@ -182,7 +182,7 @@ export function createMonitorScreen() {
 
   function show(project) {
     draw(project, null);
-    const src = `/projects/${project.slug}.webp`;
+    const src = `/work/${project.slug}.webp`;
     if (cache.has(src)) {
       const img = cache.get(src);
       if (img) draw(project, img);
@@ -205,7 +205,7 @@ export function createMonitorScreen() {
       show(project);
     },
     preload(project) {
-      const src = `/projects/${project.slug}.webp`;
+      const src = `/work/${project.slug}.webp`;
       if (cache.has(src)) return;
       const img = new Image();
       img.onload = () => cache.set(src, img);

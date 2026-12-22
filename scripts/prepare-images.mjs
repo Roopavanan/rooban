@@ -1,5 +1,5 @@
 /**
- * Resize + convert project screenshots to public/projects/<slug>.webp (1280×800, top-anchored).
+ * Resize + convert project screenshots to public/work/<slug>.webp (1280×800, top-anchored).
  * Usage: node scripts/prepare-images.mjs <input-image> <slug>
  *   e.g. node scripts/prepare-images.mjs ~/Desktop/aneeras.png aneeras
  */
@@ -20,7 +20,7 @@ for (const [s, file] of Object.entries(jobs)) {
     console.warn(`skip ${s}: ${file} not found`);
     continue;
   }
-  const out = `public/projects/${s}.webp`;
+  const out = `public/work/${s}.webp`;
   const info = await sharp(file).resize(1280, 800, { fit: 'cover', position: 'top' }).webp({ quality: 74, effort: 5 }).toFile(out);
   console.log(`${out}  ${(info.size / 1024).toFixed(0)} KB`);
 }

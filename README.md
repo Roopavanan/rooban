@@ -35,7 +35,7 @@ Everything editable lives in **one file**: text, projects, reels, services, pric
 The page HTML (sections, meta tags, JSON-LD schema) is generated from this file at dev and build time by the plugin in `vite.config.js`, so you never edit `index.html` for content.
 
 ### Project screenshots
-The monitor shows `public/projects/<slug>.webp` (1280×800). Until a file exists, the project's `gradient` is used as a placeholder.
+The monitor shows `public/work/<slug>.webp` (1280×800). Until a file exists, the project's `gradient` is used as a placeholder.
 
 ```bash
 # convert any image to the right size/format
@@ -47,10 +47,16 @@ Screenshots load lazily: only the current project, plus a preload of the next on
 ### Reels
 Each item in `reels` has a `kind`:
 - `mp4`: put the file in `public/videos/` and set `src: '/videos/name.mp4'` (optional `poster`)
-- `instagram`: `src` = the reel URL (opens Instagram)
+- `instagram`: `src` = the reel URL. Plays in a pop-up with Instagram's embed player (plain link without JavaScript). For the card cover, save the reel's first frame or thumbnail and run `node scripts/prepare-reel-covers.mjs <image> <name>`, then set `poster: '/reels/<name>.webp'`. Don't hot-link Instagram image URLs: they expire.
 - `youtube`: `src` = the video ID (lite embed, loads only on click)
 
 Empty `src` shows a "Coming soon" card.
+
+Three cards fit one row of the panel. For your own files (recommended: they play inside the site, no Instagram login wall):
+- vertical 720×1280, H.264 MP4, 15–40 s, ideally under 5 MB each
+- e.g. `ffmpeg -i in.mov -vf scale=720:-2 -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart public/videos/name.mp4`
+- `+faststart` lets the video start before it has fully downloaded
+- without a `poster`, the card shows the video's first frame (only the first few KB are fetched until play)
 
 ---
 
@@ -108,7 +114,7 @@ Lighthouse (mobile, local production build): Performance 100 · Accessibility 10
 
 ## Deploy to Vercel
 
-This repo is the site (rooban.info). `vercel.json` sets the Vite preset, build command, output folder, cache headers, and redirects from the old Next.js URLs (`/projects/*` → `/#websites`, `/blog/*` → `/`).
+This repo is the site (rooban.info). `vercel.json` sets the Vite preset, build command, output folder, cache headers, and redirects from the old Next.js URLs (`/projects/*` → `/#websites`, `/blog/*` → `/`). Project screenshots therefore live in `/work/`, not `/projects/`: the redirect would swallow them.
 
 1. Push to GitHub. The existing Vercel project redeploys automatically.
 2. In the Vercel project, check **Settings → Build & Deployment**: Framework Preset **Vite**, Root Directory empty. `vercel.json` overrides the build settings, but the preset label in the dashboard may still say Next.js until you change it.

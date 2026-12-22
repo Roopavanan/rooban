@@ -42,7 +42,7 @@ function websitesBody() {
       <article class="project${i === 0 ? ' is-active' : ''}" data-project="${i}" aria-label="${esc(p.name)}">
         <figure class="project__shot" style="--g1:${p.gradient[0]};--g2:${p.gradient[1]}">
           <span class="project__ph" aria-hidden="true">${esc(p.name)}</span>
-          <img src="/projects/${esc(p.slug)}.webp" alt="${esc(p.name)} website screenshot" width="1280" height="800" loading="lazy" decoding="async" onerror="this.remove()">
+          <img src="/work/${esc(p.slug)}.webp" alt="${esc(p.name)} website screenshot" width="1280" height="800" loading="lazy" decoding="async" onerror="this.remove()">
         </figure>
         <p class="project__cat">${esc(p.category)}</p>
         <h3 class="project__name">${esc(p.name)}</h3>
@@ -69,10 +69,11 @@ function reelsBody() {
       const ph = `<span class="reel__ph" aria-hidden="true">${icons.play}<em>Coming soon</em></span>`;
       let media = ph;
       if (r.src && r.kind === 'mp4') {
-        media = `<video class="reel__video" src="${esc(r.src)}" ${r.poster ? `poster="${esc(r.poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(r.title)}"></video>
+        media = `<video class="reel__video" src="${esc(r.src)}${r.poster ? '' : '#t=0.1'}" ${r.poster ? `poster="${esc(r.poster)}"` : ''} muted loop playsinline preload="${r.poster ? 'none' : 'metadata'}" aria-label="${esc(r.title)}"></video>
           <button class="reel__play" type="button" aria-label="Play ${esc(r.title)}">${icons.play}</button>`;
       } else if (r.src && r.kind === 'instagram') {
-        media = `<a class="reel__link" href="${esc(r.src)}" target="_blank" rel="noopener" aria-label="Watch ${esc(r.title)} on Instagram">${r.poster ? `<img src="${esc(r.poster)}" alt="" loading="lazy">` : ''}${icons.instagram}</a>`;
+        const ig = r.src.match(/instagram\.com\/(?:reel|reels|p)\/([\w-]+)/)?.[1] || '';
+        media = `<a class="reel__link" href="${esc(r.src)}" target="_blank" rel="noopener" data-ig="${esc(ig)}" aria-label="Watch ${esc(r.title)}">${r.poster ? `<img src="${esc(r.poster)}" alt="" width="480" height="854" loading="lazy" decoding="async">` : ''}${icons.play}<em>Watch reel</em></a>`;
       } else if (r.src && r.kind === 'youtube') {
         media = `<button class="reel__yt" type="button" data-yt="${esc(r.src)}" aria-label="Play ${esc(r.title)} on YouTube">
           <img src="https://i.ytimg.com/vi/${esc(r.src)}/hqdefault.jpg" alt="" loading="lazy">${icons.play}</button>`;
