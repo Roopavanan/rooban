@@ -1,101 +1,104 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { fadeIn, textVariant } from "@/app/utils/motion";
-import BlogCard from "@/app/components/BlogCard";
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-
-const blogs = [
-  {
-    slug: "animation-securityflaw",
-    title:
-      "Front-End Animation Security: The Hidden Timing Leak",
-    description:
-      "Motion design makes interfaces feel alive — but careless implementation can expose user behavior, states, and sensitive UI logic.",
-    date: "March 2026",
-    image: "/blog/securityflaw.png",
-    tags: [
-      { name: "security", color: "text-red-400" },
-      { name: "frontend", color: "text-blue-400" },
-    ],
-  },
-  {
-    slug: "frontend-roadmap",
-    title: "Frontend Developer Roadmap 2026",
-    description:
-      "A practical roadmap to become a modern frontend developer using React, Next.js and modern tools.",
-    date: "February 2026",
-    image: "/blog/frontend.png",
-    tags: [
-      { name: "career", color: "text-green-400" },
-      { name: "react", color: "text-blue-400" },
-    ],
-  },
-  {
-    slug: "seo-aeo",
-    title: "SEO & AEO for Developers",
-    description:
-      "How developers can build SEO-friendly websites that rank in search engines and AI answer engines.",
-    date: "January 2026",
-    image: "/blog/seo.png",
-    tags: [
-      { name: "seo", color: "text-yellow-400" },
-      { name: "aeo", color: "text-purple-400" },
-    ],
-  },
-];
-
+import SiteFooter from "@/app/components/SiteFooter";
+import SiteHeader from "@/app/components/SiteHeader";
+import { blogs } from "@/app/constants/blog";
 
 export default function BlogPage() {
-  const router = useRouter();
+	return (
+		<div className="bg-void-900">
+			<SiteHeader />
 
-  return (
-    <section className="bg-primary min-h-screen padding pt-52">
-      <div className="max-w-7xl mx-auto">
+			<main className="bg-neon-glow relative min-h-screen pt-28 sm:pt-36">
+				<div
+					className="bg-neon-grid absolute inset-0 h-[420px] opacity-60"
+					aria-hidden="true"
+				/>
 
-        {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-secondary mb-8">
-          <button
-            onClick={() => router.back()}
-            className="hover:text-white transition"
-          >
-            ← Back
-          </button>
+				<div className="relative mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
+					<nav
+						aria-label="Breadcrumb"
+						className="mb-10 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/35"
+					>
+						<Link href="/" className="transition-colors hover:text-neon-cyan">
+							Home
+						</Link>
+						<span>/</span>
+						<span className="text-white/70">Archive</span>
+					</nav>
 
-          <span>/</span>
+					<motion.div
+						initial={{ y: 20 }}
+						animate={{ y: 0 }}
+						transition={{ duration: 0.5 }}
+					>
+						<p className="font-mono text-[11px] uppercase tracking-[0.32em] text-neon-violet">
+							Data vault
+						</p>
+						<h1 className="mt-2 font-display text-[34px] font-black tracking-tight text-white sm:text-[56px]">
+							Archive
+						</h1>
+						<p className="mt-4 max-w-2xl text-[15px] leading-[1.85] text-white/60">
+							Long-form writing on frontend engineering, animation security, SEO
+							and the answer engines that are quietly replacing search.
+						</p>
+					</motion.div>
 
-          <Link href="/" className="hover:text-white transition">
-            Home
-          </Link>
+					<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+						{blogs.map((b, i) => (
+							<motion.article
+								key={b.slug}
+								initial={{ y: 26 }}
+								whileInView={{ y: 0 }}
+								viewport={{ once: true, amount: 0.2 }}
+								transition={{ duration: 0.45, delay: (i % 3) * 0.07 }}
+							>
+								<Link
+									href={`/blog/${b.slug}`}
+									className="panel-surface clip-corner group flex h-full flex-col overflow-hidden transition-colors hover:border-neon-violet/55"
+								>
+									<div className="relative aspect-[16/10] w-full overflow-hidden">
+										<Image
+											src={b.image}
+											alt=""
+											fill
+											sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+											className="object-cover transition-transform duration-500 group-hover:scale-105"
+										/>
+									</div>
 
-          <span>/</span>
+									<div className="flex flex-1 flex-col p-5">
+										<p className="font-mono text-[10px] uppercase tracking-[0.2em] text-neon-violet/80">
+											{b.date}
+										</p>
+										<h2 className="mt-1.5 font-display text-[15px] font-bold leading-snug text-white">
+											{b.title}
+										</h2>
+										<p className="mt-2 flex-1 text-[13px] leading-relaxed text-white/55">
+											{b.description}
+										</p>
+										<div className="mt-4 flex flex-wrap gap-1.5">
+											{b.tags.map((t) => (
+												<span
+													key={t.name}
+													className="border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/60"
+												>
+													{t.name}
+												</span>
+											))}
+										</div>
+									</div>
+								</Link>
+							</motion.article>
+						))}
+					</div>
+				</div>
+			</main>
 
-          <span className="text-white">Blog</span>
-        </div>
-
-        {/* Section Header */}
-        <motion.div variants={textVariant()}>
-          <p className="sectionSubText">Insights</p>
-          <h2 className="styles.sectionHeadText">Blogs.</h2>
-        </motion.div>
-
-        <motion.p
-          variants={fadeIn("", "", 0.1, 1)}
-          className="mt-4 text-secondary text-[17px] max-w-[3xl] leading-[30px]"
-        >
-          Thoughts on web development, frontend engineering, SEO, security,
-          and technology.
-        </motion.p>
-
-        {/* Blog Cards */}
-        <div className="mt-20 flex flex-wrap gap-10">
-          {blogs.map((blog, index) => (
-            <BlogCard key={blog.slug} index={index} {...blog} />
-          ))}
-        </div>
-
-      </div>
-    </section>
-  );
+			<SiteFooter />
+		</div>
+	);
 }

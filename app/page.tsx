@@ -1,33 +1,21 @@
-import {
-	About,
-	Contact,
-	Experience,
-	Feedbacks,
-	Hero,
-	Navbar,
-	Tech,
-	Works,
-	StarsCanvas,
-} from "./components";
-import Footer from "./components/Footer";
+import { JourneyProvider } from "./city/journey";
+import WalkExperience from "./components/walk/WalkExperience";
+import { GameProvider } from "./game/GameProvider";
 
+/**
+ * The Walk.
+ *
+ * One scroll drives a camera through a neon city; each section of the
+ * portfolio is a place the camera arrives at. The 3D layer is decorative and
+ * mounts client-side only — every word below it is ordinary server-rendered
+ * DOM, so the site reads identically without WebGL.
+ */
 export default function Home() {
 	return (
-		<div className="relative z-0 bg-primary font-sans">
-			<div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-				<Navbar />
-				<Hero />
-			</div>
-			<About />
-			<Experience />
-			<Tech />
-			<Works />
-			<Feedbacks />
-			<div className="relative z-0">
-				<Contact />
-				<StarsCanvas />
-			</div>
-			<Footer/>
-		</div>
+		<GameProvider>
+			<JourneyProvider>
+				<WalkExperience />
+			</JourneyProvider>
+		</GameProvider>
 	);
 }

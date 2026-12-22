@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
+import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
 import {
   Breadcrumb,
   BrowserFrame,
@@ -305,7 +305,7 @@ const SectionHeading = ({
 export default function SriAyurvedicCaseStudy() {
   return (
     <div className="relative z-0 bg-primary font-sans">
-      <Navbar />
+      <SiteHeader />
 
       <main className="paddingX pt-32 pb-24 sm:pt-40">
         <div className="mx-auto max-w-7xl">
@@ -974,7 +974,7 @@ export default function SriAyurvedicCaseStudy() {
         </div>
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

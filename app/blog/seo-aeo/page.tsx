@@ -1,4 +1,6 @@
 import Link from "next/link";
+import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
 
 export const metadata = {
   title: "SEO & AEO for Developers | How to Build Websites That Rank",
@@ -8,17 +10,19 @@ export const metadata = {
 
 export default function SEOAEOForDevelopers() {
   return (
-    <article className="bg-primary min-h-screen pt-40 pb-20 px-6">
+    <div className="bg-void-900">
+      <SiteHeader />
+      <article className="min-h-screen px-5 pb-20 pt-32 sm:px-6">
       <div className="max-w-3xl mx-auto text-white">
 
         {/* Breadcrumb */}
-        <div className="text-sm text-secondary mb-8">
+        <div className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">
           <Link href="/" className="hover:text-white">Home</Link> /{" "}
           <Link href="/blog" className="hover:text-white">Blog</Link>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl font-bold mb-4">
+        <h1 className="mb-4 font-display text-[32px] font-black leading-tight text-white sm:text-[44px]">
           SEO & AEO for Developers
         </h1>
 
@@ -34,7 +38,7 @@ export default function SEOAEOForDevelopers() {
         </p>
 
         {/* Quick Answer */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Quick Answer
         </h2>
 
@@ -45,7 +49,7 @@ export default function SEOAEOForDevelopers() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           What is SEO?
         </h2>
 
@@ -68,7 +72,7 @@ export default function SEOAEOForDevelopers() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           What is AEO?
         </h2>
 
@@ -84,7 +88,7 @@ export default function SEOAEOForDevelopers() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Key SEO & AEO Techniques for Developers
         </h2>
 
@@ -109,7 +113,7 @@ export default function SEOAEOForDevelopers() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           How Developers Can Build SEO-Friendly Websites
         </h2>
 
@@ -122,7 +126,7 @@ export default function SEOAEOForDevelopers() {
         </ul>
 
         {/* Conclusion */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Conclusion
         </h2>
 
@@ -136,6 +140,8 @@ export default function SEOAEOForDevelopers() {
         
 
       </div>
-    </article>
+      </article>
+      <SiteFooter />
+    </div>
   );
 }

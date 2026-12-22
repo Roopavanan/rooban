@@ -235,3 +235,190 @@
       -2.6em 0em 0 0em rgba(255, 255, 255, 0.7), -1.8em -1.8em 0 0em #ffffff;
   }
 }
+/* ==========================================================================
+   NEON CYBER-ARCADE SYSTEM
+   Design tokens + primitives for the Dev Quest world and Scroll Mode.
+   ========================================================================== */
+
+:root {
+  --grid-line: rgba(34, 228, 255, 0.10);
+  --grid-line-strong: rgba(34, 228, 255, 0.22);
+  --hud-bg: rgba(7, 10, 24, 0.82);
+  --hud-border: rgba(34, 228, 255, 0.28);
+}
+
+html {
+  background: #04050d;
+}
+
+body {
+  background: #04050d;
+  color: #dbe6f2;
+}
+
+/* --- text / border glow primitives ------------------------------------- */
+.glow-cyan {
+  text-shadow: 0 0 6px rgba(34, 228, 255, 0.75), 0 0 22px rgba(34, 228, 255, 0.35);
+}
+
+.glow-magenta {
+  text-shadow: 0 0 6px rgba(255, 62, 200, 0.75), 0 0 22px rgba(255, 62, 200, 0.35);
+}
+
+.glow-amber {
+  text-shadow: 0 0 6px rgba(255, 194, 61, 0.75), 0 0 22px rgba(255, 194, 61, 0.3);
+}
+
+.edge-cyan {
+  border: 1px solid rgba(34, 228, 255, 0.35);
+  box-shadow: 0 0 10px rgba(34, 228, 255, 0.18), inset 0 0 18px rgba(34, 228, 255, 0.06);
+}
+
+.edge-magenta {
+  border: 1px solid rgba(255, 62, 200, 0.35);
+  box-shadow: 0 0 10px rgba(255, 62, 200, 0.18), inset 0 0 18px rgba(255, 62, 200, 0.06);
+}
+
+/* --- clipped "arcade panel" corners ------------------------------------ */
+.clip-corner {
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+
+.clip-corner-sm {
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* --- surfaces ----------------------------------------------------------- */
+.panel-surface {
+  background: linear-gradient(160deg, rgba(17, 23, 51, 0.94), rgba(7, 10, 24, 0.96));
+  border: 1px solid rgba(34, 228, 255, 0.22);
+  box-shadow: 0 24px 80px -20px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hud-surface {
+  background: var(--hud-bg);
+  border: 1px solid var(--hud-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* --- background grid used behind Scroll Mode ---------------------------- */
+.bg-neon-grid {
+  background-color: #04050d;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-neon-glow {
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(34, 228, 255, 0.14), transparent 60%),
+    radial-gradient(55% 40% at 88% 12%, rgba(255, 62, 200, 0.12), transparent 62%),
+    radial-gradient(70% 50% at 50% 100%, rgba(169, 123, 255, 0.10), transparent 65%);
+}
+
+/* --- scanline overlay --------------------------------------------------- */
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0) 4px
+  );
+  mix-blend-mode: multiply;
+  z-index: 5;
+}
+
+/* --- key cap ------------------------------------------------------------ */
+.keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  border: 1px solid rgba(34, 228, 255, 0.45);
+  background: rgba(34, 228, 255, 0.10);
+  color: #a9f2ff;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78em;
+  line-height: 1.4;
+  box-shadow: inset 0 -2px 0 rgba(34, 228, 255, 0.25);
+}
+
+/* --- custom scrollbars inside panels ------------------------------------ */
+.neon-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 228, 255, 0.4) transparent;
+}
+
+.neon-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.neon-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.neon-scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 228, 255, 0.3);
+  border-radius: 999px;
+}
+
+.neon-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 228, 255, 0.55);
+}
+
+/* --- world layer ordering ----------------------------------------------- */
+.world-locked {
+  overflow: hidden !important;
+}
+
+/* --- focus visibility --------------------------------------------------- */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #22e4ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --- reduced motion ------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scanlines::after {
+    display: none;
+  }
+}
+
+/* --- glass panels that sit over the city ------------------------------- */
+.panel-glass {
+  background: linear-gradient(155deg, rgba(11, 16, 34, 0.86), rgba(4, 5, 13, 0.9));
+  border: 1px solid rgba(34, 228, 255, 0.16);
+  box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* --- static skyline used when WebGL is unavailable ---------------------- */
+.skyline-fallback {
+  background:
+    radial-gradient(70% 55% at 50% 100%, rgba(255, 62, 200, 0.16), transparent 70%),
+    radial-gradient(60% 45% at 20% 90%, rgba(34, 228, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, #04050d 0%, #070c1c 55%, #0b1226 100%);
+}

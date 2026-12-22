@@ -1,12 +1,41 @@
-import type { Metadata } from "next";
-import { Poppins as FontSans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import {
+	JetBrains_Mono as FontMono,
+	Orbitron as FontDisplay,
+	Poppins as FontSans,
+} from "next/font/google";
 import "@/app/styles/globals.css";
 
 const fontSans = FontSans({
 	subsets: ["latin"],
-	weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+	weight: ["300", "400", "500", "600", "700", "800"],
 	variable: "--font-sans",
+	display: "swap",
 });
+
+/* Display face for HUD chrome, district names and headings. */
+const fontDisplay = FontDisplay({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700", "800", "900"],
+	variable: "--font-display",
+	display: "swap",
+});
+
+/* Mono face for the terminal, stat readouts and tags. */
+const fontMono = FontMono({
+	subsets: ["latin"],
+	weight: ["400", "500", "700"],
+	variable: "--font-mono",
+	display: "swap",
+});
+
+export const viewport: Viewport = {
+	themeColor: "#04050d",
+	colorScheme: "dark",
+	width: "device-width",
+	initialScale: 1,
+	viewportFit: "cover",
+};
 export const metadata: Metadata = {
   title: "Rooban | Freelance Website Developer & Digital Marketing Expert in Pondicherry",
   description:
@@ -63,8 +92,13 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={fontSans.variable}>{children}</body>
+		<html
+			lang="en"
+			className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable}`}
+		>
+			<body className="bg-void-900 font-sans text-[#dbe6f2] antialiased">
+				{children}
+			</body>
 		</html>
 	);
 }

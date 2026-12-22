@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--HEAD-->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" /></noscript>
+    <script>
+      /* Pick the layout before first paint. main.js double-checks WebGL and falls back if needed. */
+      (function (d) {
+        var flat = /[?&]flat\b/.test(location.search);
+        d.classList.remove('no-js');
+        d.classList.add(!flat && 'WebGLRenderingContext' in window ? 'is-3d' : 'is-flat');
+      })(document.documentElement);
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <!--LOGO-->
+    </header>
+
+    <div class="hotspots" id="hotspots" aria-hidden="true"><!--HOTSPOTS--></div>
+
+    <main id="content">
+      <section class="hero" id="intro" aria-label="Introduction"><!--HERO--></section>
+
+      <div class="panel" id="panel">
+        <button class="panel__close icon-btn" type="button" data-back data-3d-only aria-label="Close and go back to overview"><!--ICON_CLOSE--></button>
+        <div class="panel__scroll" id="panel-scroll">
+          <!--SECTIONS-->
+        </div>
+      </div>
+    </main>
+
+    <nav class="dock glass" id="dock" aria-label="Studio sections" data-3d-only>
+      <button class="icon-btn" type="button" data-nav-prev aria-label="Previous section"><!--ICON_PREV--></button>
+      <ol class="nav"><!--NAV--></ol>
+      <button class="icon-btn" type="button" data-nav-next aria-label="Next section"><!--ICON_NEXT--></button>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-back aria-label="Back to overview" title="Back to overview"><!--ICON_OVERVIEW--></button>
+      <button class="icon-btn" type="button" data-reset aria-label="Reset view" title="Reset view"><!--ICON_RESET--></button>
+      <button class="icon-btn" type="button" data-fullscreen aria-label="Toggle fullscreen" title="Fullscreen"><!--ICON_FULLSCREEN--></button>
+    </nav>
+
+    <p class="hint" id="hint" data-3d-only aria-hidden="true">Drag to rotate · Scroll to zoom · Click a numbered object</p>
+
+    <!--WA_FAB-->
+
+    <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+    <div class="fader" id="fader" aria-hidden="true"></div>
+
+    <footer class="foot" data-fallback-only>
+      <p>© RVN Studio · Rooban (Roopavanan R) · Pondicherry, India</p>
+    </footer>
+  </body>
+</html>

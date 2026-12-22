@@ -1,4 +1,6 @@
 import Link from "next/link";
+import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
 
 export const metadata = {
   title: "Frontend Developer Roadmap 2026 | Skills, Tools & Career Path",
@@ -8,17 +10,19 @@ export const metadata = {
 
 export default function FrontendRoadmap2026() {
   return (
-    <article className="bg-primary min-h-screen pt-40 pb-20 px-6">
+    <div className="bg-void-900">
+      <SiteHeader />
+      <article className="min-h-screen px-5 pb-20 pt-32 sm:px-6">
       <div className="max-w-3xl mx-auto text-white">
 
         {/* Breadcrumb */}
-        <div className="text-sm text-secondary mb-8">
+        <div className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">
           <Link href="/" className="hover:text-white">Home</Link> /{" "}
           <Link href="/blog" className="hover:text-white">Blog</Link>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl font-bold mb-4">
+        <h1 className="mb-4 font-display text-[32px] font-black leading-tight text-white sm:text-[44px]">
           Frontend Developer Roadmap 2026
         </h1>
 
@@ -32,7 +36,7 @@ export default function FrontendRoadmap2026() {
           and practices required to become a modern frontend developer.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Quick Answer
         </h2>
 
@@ -43,7 +47,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Core Fundamentals */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           1. Master the Web Fundamentals
         </h2>
 
@@ -71,7 +75,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Frameworks */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           2. Learn a Modern JavaScript Framework
         </h2>
 
@@ -99,7 +103,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Styling */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           3. Modern Styling Tools
         </h2>
 
@@ -122,7 +126,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Performance */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           4. Performance Optimization
         </h2>
 
@@ -150,7 +154,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Security */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           5. Security & Best Practices
         </h2>
 
@@ -172,7 +176,7 @@ export default function FrontendRoadmap2026() {
         </p>
 
         {/* Conclusion */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Conclusion
         </h2>
 
@@ -185,6 +189,8 @@ export default function FrontendRoadmap2026() {
         </p>
 
       </div>
-    </article>
+      </article>
+      <SiteFooter />
+    </div>
   );
 }

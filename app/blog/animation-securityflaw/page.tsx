@@ -1,4 +1,6 @@
 import Link from "next/link";
+import SiteHeader from "@/app/components/SiteHeader";
+import SiteFooter from "@/app/components/SiteFooter";
 
 export const metadata = {
   title:
@@ -9,17 +11,19 @@ export const metadata = {
 
 export default function BlogPost() {
   return (
-    <article className="bg-primary min-h-screen pt-40 pb-20 px-6">
+    <div className="bg-void-900">
+      <SiteHeader />
+      <article className="min-h-screen px-5 pb-20 pt-32 sm:px-6">
       <div className="max-w-3xl mx-auto text-white">
 
         {/* Breadcrumb */}
-        <div className="text-sm text-secondary mb-8">
+        <div className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/35">
           <Link href="/" className="hover:text-white">Home</Link> /{" "}
           <Link href="/blog" className="hover:text-white">Blog</Link>
         </div>
 
         {/* Title */}
-        <h1 className="text-4xl font-bold mb-4">
+        <h1 className="mb-4 font-display text-[32px] font-black leading-tight text-white sm:text-[44px]">
           Front-End Animation Security: The Hidden Timing Leak
         </h1>
 
@@ -32,7 +36,7 @@ export default function BlogPost() {
           through timing differences known as <strong>side-channel leaks</strong>.
         </p>
 
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Quick Answer
         </h2>
 
@@ -44,7 +48,7 @@ export default function BlogPost() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Why Animation Timing Can Be a Security Risk
         </h2>
 
@@ -74,7 +78,7 @@ export default function BlogPost() {
         </p>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Common Animation Timing Leaks
         </h2>
 
@@ -101,7 +105,7 @@ export default function BlogPost() {
         </ul>
 
         {/* Section */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Secure Animation Design Patterns
         </h2>
 
@@ -129,7 +133,7 @@ export default function BlogPost() {
         </p>
 
         {/* Conclusion */}
-        <h2 className="text-2xl font-semibold mt-10 mb-4">
+        <h2 className="mb-4 mt-10 font-display text-[21px] font-bold text-white">
           Conclusion
         </h2>
 
@@ -143,6 +147,8 @@ export default function BlogPost() {
         
 
       </div>
-    </article>
+      </article>
+      <SiteFooter />
+    </div>
   );
 }
